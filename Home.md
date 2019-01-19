@@ -22,7 +22,7 @@ Welcome to the https-github.com-udaykiran16-SavingPersistentData wiki!
 * Save the retrieved into the variables.
 *Displaying the values is optional.
 
-* # UPDATION : 
-* # SimpleJson : 
+# UPDATION : 
+# SimpleJson : 
 
  
