@@ -15,14 +15,20 @@ Welcome to the https-github.com-udaykiran16-SavingPersistentData wiki!
 * Initializing the data is done by declaring the object of the json node to parse an empty file using " JSON.parse("{}") .
 * Next, we need to initialize the data with our required values.
 * Initialization is done by using object of json node along with the datatype requirement. "[ ]" are used to approach the path of variable and the datatype is analyzed by using (AsInt,AsBool,AsFloat,AsDouble) which are declared in JSONdata class in SimpleJson.If you are using any string value then you can use  Add(string aKey,JSONNode aItem),Remove(string aKey),Remove(int aIndex).
-* After initializing, we need to save the data in the playerprefs by using GetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.  
+* After initializing, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.  
 * This is done if there is no key in the JSONnode while running.*
 * ## BACKING UP VALUES:
 * So, if there is any key in the JSONnode then we need to get the key values i.e, we need to retrieve the data from the JSONnode creating object and using GetString().
 * Save the retrieved into the variables.
-*Displaying the values is optional.
+* Displaying the values is optional.
 
 # UPDATION : 
+* So as the data is initialized with required conditions.The data also has the updates since the data in the game will be changing accurately.
+* The data updation is done by getting the data from the playerprefs using GetString() i.e, retrieving the stored data from the playerprefs using JSONnode.
+* The retrieved data is assigned to the variables.
+* Next, the data updation is done by assigning the values to the variables.
+* After updating, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.     
+    
 # SimpleJson : 
 
  
