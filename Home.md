@@ -1,9 +1,18 @@
 Welcome to the https-github.com-udaykiran16-SavingPersistentData wiki!
-**# Saving Data In Json:**
+**# Saving Data In JSON:**
 JSON UTILITY : 
-* As we know playerprefs is the platform where we save the data in the unity.So, when we try to save the running data in the 
- unity the data is stored in the corresponding registry . To check the data in the registry "open the registry manager from 
- run command".Select the HKEY_CURRENT_USER/SOFTWARE/COMPANY NAME/PROJECT_NAME. 
-* So,Now we need to save the data in json format but not as a extension, this can be done by saving the data in json node.
-
-* 
+* As we know playerprefs is the platform where we save the data in the unity. So, when we try to save the running data in the unity the data is stored in the corresponding registry. To check the data in the registry "open the registry manager from run command".Select the HKEY_CURRENT_USER/SOFTWARE/COMPANY NAME/PROJECT_NAME. 
+* So, Now we need to save the data in JSON format but not as an extension, this can be done by saving the data in JSON node.
+* To create the JSON node we need to import the "SimpleJson" library.
+* Creating JsonNode: Create the JSON node by using the JSON node object from the class "JSON node" defined in SimpleJson.
+* By creating the object, an empty node is created with no key values. We can access the data in the node in the corresponding registry.
+* Firstly, make sure that the variables you want to save in the JSON are declared.
+ Saving the data in the JSON:
+* First, check whether the keys in the playerprefs are empty or not by the help of any conditional loop/statements using "PlayerPrefs.Haskey()", it returns the bool value.
+*If there are no keys available then go for initializing the data which you want to store.
+    
+#  Initialization:  
+#         
+ *Initializing the data is done by declaring the object of the json node to parse an empty file using " JSON.parse("{}") .
+ *Next, we need to initialize the data with our required values.
+ *Initialization is done by using object of json node along with the datatype requirement. "[ ]" are used to approach the path of variable and the datatype is analyzed by using (AsInt, AsBool,   AsFloat, AsDouble) which are declared in JSONdata class in SimpleJson. 
