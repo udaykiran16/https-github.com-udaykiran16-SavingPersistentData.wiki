@@ -30,5 +30,8 @@ Welcome to the https-github.com-udaykiran16-SavingPersistentData wiki!
 * After updating, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.     
     
 # SimpleJson : 
+* SimpleJSON is an easy to use JSON parser and builder. It uses strong typed classes for the different JSONTypes. 
+* The parser / builder does now distinguish between different value types. Number, boolean and null will now be handled correctly.
+* To use SimpleJSON in Unity you just have to copy the SimpleJSON.cs file into your projects "plugins" folder inside your assets folder.
 
  
