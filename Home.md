@@ -1,37 +1,110 @@
-Welcome to the https-github.com-udaykiran16-SavingPersistentData wiki!
-**# Saving Data In JSON:**
-# JSON UTILITY : 
-* As we know playerprefs is the platform where we save the data in the unity. So, when we try to save the running data in the unity the data is stored in the corresponding registry. To check the data in the registry "open the registry manager from run command".Select the HKEY_CURRENT_USER/SOFTWARE/COMPANY NAME/PROJECT_NAME. 
-* So, Now we need to save the data in JSON format but not as an extension, this can be done by saving the data in JSON node.
-* To create the JSON node we need to import the "SimpleJson" library.
-* Creating JsonNode: Create the JSON node by using the JSON node object from the class "JSON node" defined in SimpleJson.
-* By creating the object, an empty node is created with no key values. We can access the data in the node in the corresponding registry.
-* Firstly, make sure that the variables you want to save in the JSON are declared.
- Saving the data in the JSON:
-* First, check whether the keys in the playerprefs are empty or not by the help of any conditional loop/statements using "PlayerPrefs.Haskey()", it returns the bool value.
-*If there are no keys available then go for initializing the data which you want to store.
-    
-#  Initialization:  #         
-* Initializing the data is done by declaring the object of the json node to parse an empty file using " JSON.parse("{}") .
-* Next, we need to initialize the data with our required values.
-* Initialization is done by using object of json node along with the datatype requirement. "[ ]" are used to approach the path of variable and the datatype is analyzed by using (AsInt,AsBool,AsFloat,AsDouble) which are declared in JSONdata class in SimpleJson.If you are using any string value then you can use  Add(string aKey,JSONNode aItem),Remove(string aKey),Remove(int aIndex).
-* After initializing, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.  
-* This is done if there is no key in the JSONnode while running.*
-* ## BACKING UP VALUES:
-* So, if there is any key in the JSONnode then we need to get the key values i.e, we need to retrieve the data from the JSONnode creating object and using GetString().
-* Save the retrieved into the variables.
-* Displaying the values is optional.
+Title: Saving persistent Data in Unity
 
-# UPDATION : 
-* So as the data is initialized with required conditions.The data also has the updates since the data in the game will be changing accurately.
-* The data updation is done by getting the data from the playerprefs using GetString() i.e, retrieving the stored data from the playerprefs using JSONnode.
-* The retrieved data is assigned to the variables.
-* Next, the data updation is done by assigning the values to the variables.
-* After updating, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as Tojson returns the initialized value and lastly save() is used to save the data.     
-    
-# SimpleJson : 
-* SimpleJSON is an easy to use JSON parser and builder. It uses strong typed classes for the different JSONTypes. 
-* The parser / builder does now distinguish between different value types. Number, boolean and null will now be handled correctly.
-* To use SimpleJSON in Unity you just have to copy the SimpleJSON.cs file into your projects "plugins" folder inside your assets folder.
+Overview:
+1. serialization concept
+2. playerprefs
+3. SimpleJSON library(Third-party)
+4. Creating Persistent Data System.
 
- 
+Prerequisites:
+Basics of C# scripting in Unity3D
+
+1. Serialization Concept:
+Serialization is the automatic process of transforming data structures or object states 
+into a format that Unity can store and reconstruct later.
+A. Variables: Use the [Serialzable] attribute before the variable to be serialized.
+Example:
+    [SerializeField]
+    private int shots;
+
+B. Classes: Use [System.Serializable] attribute before the class to be serialized.
+Example:
+[System.Serializable]
+public class Matrix {
+    [System.Serializable]
+    public class mRow {
+        public List<float> aRow = new List<float>();
+    }
+
+2. PlayerPrefs:
+Stores and accesses player preferences between game sessions.
+
+On Windows, PlayerPrefs are stored in the registry under HKCU\Software\[company name]\[product name] key, 
+where company and product names are the names set up in Project Settings.
+
+On Android data is stored (persisted) on the device. The data is saved in SharedPreferences. 
+C#/JavaScript, Android Java and Native code can all access the PlayerPrefs data. The PlayerPrefs data is 
+physically stored in /data/data/pkg-name/shared_prefs/pkg-name.xml.
+
+
+DeleteAll	Removes all keys and values from the preferences. Use with caution.
+DeleteKey	Removes key and its corresponding value from the preferences.
+GetFloat	Returns the value corresponding to key in the preference file if it exists.
+GetInt	        Returns the value corresponding to key in the preference file if it exists.
+GetString	Returns the value corresponding to key in the preference file if it exists.
+HasKey	        Returns true if key exists in the preferences.
+Save	        Writes all modified preferences to disk.
+SetFloat	Sets the value of the preference identified by key.
+SetInt	        Sets the value of the preference identified by key.
+SetString	Sets the value of the preference identified by key.
+
+Example:
+        //Setting the integer value of "score" in playerprefs.
+        PlayerPrefs.SetInt("Score", 20);
+
+3. SimpleJSON library(Third-party)
+Ref: http://wiki.unity3d.com/index.php/SimpleJSON
+
+SimpleJSON is an easy to use JSON parser and builder. To use SimpleJSON in Unity you just have to
+ copy the SimpleJSON.cs file into your projects "plugins" folder inside your assets folder.
+To use SimpleJSON in C# you have to add this line at the top of your script:
+
+using SimpleJSON;
+
+Creation of JSON node: 
+Create the JSON node by using the JSON node object from the class "JSON node" defined in SimpleJson
+Example:
+        // create a new JSON
+        JSONNode initializePlayerStatsDataJSON = JSON.Parse("{}");
+
+By creating the object, an empty node is created with no key values. We can access the data in the node in the corresponding registry.
+
+Initialization is done by using object of json node along with the datatype requirement. "[ ]" are used to approach the path of variable 
+and the datatype is analyzed by using (AsInt,AsBool,AsFloat,AsDouble) which are declared in JSONdata class in SimpleJson.If you are using 
+any string value then you can use Add(string aKey,JSONNode aItem),Remove(string aKey),Remove(int aIndex).
+
+After initializing, we need to save the data in the playerprefs by using SetString().Data in JSONnode is saved by using Tojson(int a) as 
+Tojson returns the initialized value and lastly save() is used to save the data.
+
+Saving Data in JSON node:
+
+Example:
+         initializePlayerStatsDataJSON["PlayerStats"]["shots"].AsInt = 0;
+
+        //Now lets save it
+        PlayerPrefs.SetString(GameSettings.PLAYER_STATS_PP, initializePlayerStatsDataJSON.ToJSON(1));
+        PlayerPrefs.Save();
+
+Retrieving Data from JSON node:
+
+Example:
+        //Now lets get our player prefs saves. We know that it has been initialized so we can get it from the player prefs.
+        JSONNode PlayerStats = JSON.Parse(PlayerPrefs.GetString(GameSettings.PLAYER_STATS_PP));
+
+        // Get the shots saved
+
+        shots = PlayerStats["PlayerStats"]["shots"].AsInt;
+
+4. Creating Persistent Data System:
+
+We organize the game data by creating a script
+
+Example:
+public class GameSettings : MonoBehaviour
+{
+    #region PLAYER PREFS
+    public static string LEVEL_DATA_PP = "LEVEL_DATA_PP";
+    public static string SOUND_STATE_PP = "SOUND_STATE_PP";
+    public static string PLAYER_STATS_PP = "PLAYER_STATS_PP";
+    #endregion
+}
