@@ -12,13 +12,16 @@ Basics of C# scripting in Unity3D
 1. Serialization Concept:
 Serialization is the automatic process of transforming data structures or object states 
 into a format that Unity can store and reconstruct later.
+
 A. Variables: Use the [Serialzable] attribute before the variable to be serialized.
 Example:
+
     [SerializeField]
     private int shots;
 
 B. Classes: Use [System.Serializable] attribute before the class to be serialized.
 Example:
+
 [System.Serializable]
 public class Matrix {
     [System.Serializable]
@@ -49,6 +52,7 @@ SetInt	        Sets the value of the preference identified by key.
 SetString	Sets the value of the preference identified by key.
 
 Example:
+
         //Setting the integer value of "score" in playerprefs.
         PlayerPrefs.SetInt("Score", 20);
 
@@ -64,6 +68,7 @@ using SimpleJSON;
 Creation of JSON node: 
 Create the JSON node by using the JSON node object from the class "JSON node" defined in SimpleJson
 Example:
+
         // create a new JSON
         JSONNode initializePlayerStatsDataJSON = JSON.Parse("{}");
 
@@ -79,6 +84,7 @@ Tojson returns the initialized value and lastly save() is used to save the data.
 Saving Data in JSON node:
 
 Example:
+
          initializePlayerStatsDataJSON["PlayerStats"]["shots"].AsInt = 0;
 
         //Now lets save it
@@ -100,11 +106,12 @@ Example:
 We organize the game data by creating a script
 
 Example:
-public class GameSettings : MonoBehaviour
+
+//`public class GameSettings : MonoBehaviour
 {
     #region PLAYER PREFS
     public static string LEVEL_DATA_PP = "LEVEL_DATA_PP";
     public static string SOUND_STATE_PP = "SOUND_STATE_PP";
     public static string PLAYER_STATS_PP = "PLAYER_STATS_PP";
     #endregion
-}
+}`
